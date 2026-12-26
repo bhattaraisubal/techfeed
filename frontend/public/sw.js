@@ -38,6 +38,13 @@ self.addEventListener("fetch", (event) => {
   }
 });
 
+// The page found a newer version (src/UpdateBar.jsx): save it now, and say when a reload will show it.
+self.addEventListener("message", (event) => {
+  if (event.data !== "save-new-version") return;
+  const [port] = event.ports;
+  event.waitUntil(refreshShell().then(() => port.postMessage(true), () => port.postMessage(false)));
+});
+
 /** Save the current page and the hashed files it needs. The page is stored
  *  last, so a saved page always has its files; then older builds' files go. */
 async function refreshShell() {

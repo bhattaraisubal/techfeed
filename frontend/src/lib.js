@@ -166,3 +166,14 @@ export const isPlainClick = (event) =>
 
 /** Only follow http(s) links: a feed could, in theory, send "javascript:...". */
 export const safeUrl = (url) => (/^https?:\/\//i.test(url) ? url : undefined);
+
+// --- app versions ----------------------------------------------------------------------
+
+/** The hashed build files a page's HTML names, once each. */
+export const assetPaths = (html) => [...new Set(html.match(/\/assets\/[^"']+/g) ?? [])];
+
+/** Same files, in any order? */
+export const sameAssets = (a, b) => {
+  const [x, y] = [new Set(a), new Set(b)];
+  return x.size === y.size && [...x].every((path) => y.has(path));
+};

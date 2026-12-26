@@ -134,3 +134,12 @@ test("playerFor: YouTube, Spotify, or null (open a new tab)", () => {
   });
   assert.equal(playerFor(card({ url: "https://example.com/post" })), null);
 });
+
+test("a new build is told apart from the running one by its file names", async () => {
+  const { assetPaths, sameAssets } = await import("./lib.js");
+  const html = '<link href="/assets/a-1.css"><script src="/assets/b-2.js"></script><link href="/assets/a-1.css"><link href="/manifest.webmanifest">';
+  assert.deepEqual(assetPaths(html), ["/assets/a-1.css", "/assets/b-2.js"]);
+  assert.equal(sameAssets(assetPaths(html), ["/assets/b-2.js", "/assets/a-1.css"]), true);
+  assert.equal(sameAssets(assetPaths(html), ["/assets/b-3.js", "/assets/a-1.css"]), false);
+  assert.deepEqual(assetPaths("<p>Service waking up</p>"), []);
+});

@@ -8,6 +8,7 @@ import InstallButton from "./InstallButton.jsx";
 import { groupByDate, isPlainClick, matchesSearch, playerFor } from "./lib.js";
 import logo from "./logo.svg";
 import PlayerModal from "./PlayerModal.jsx";
+import UpdateBar from "./UpdateBar.jsx";
 import { SECTIONS, findSection } from "./sections.js";
 
 const SEEN_LIMIT = 5000;   // keep storage small: the oldest "seen" ids drop off
@@ -106,6 +107,7 @@ export default function App() {
       </main>
 
       <PlayerModal playing={playing} onClose={() => setPlaying(null)} />
+      <UpdateBar />
     </div>
   );
 }
