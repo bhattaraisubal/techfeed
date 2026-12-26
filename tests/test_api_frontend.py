@@ -36,3 +36,13 @@ class FrontendTests(unittest.TestCase):
     def test_an_unknown_api_path_is_still_a_json_404(self):
         response = self.client.get("/v1/nope")
         self.assertEqual((response.status_code, response.json()), (404, {"detail": "Not Found"}))
+
+    def test_the_pwa_files_are_served_from_the_root(self):
+        manifest = self.client.get("/manifest.webmanifest")
+        self.assertEqual(manifest.status_code, 200)
+        for icon in manifest.json()["icons"]:
+            response = self.client.get(icon["src"])
+            self.assertEqual((response.status_code, response.headers["content-type"]), (200, "image/png"))
+        worker = self.client.get("/sw.js")
+        self.assertEqual(worker.status_code, 200)
+        self.assertIn("javascript", worker.headers["content-type"])   # browsers refuse any other type
