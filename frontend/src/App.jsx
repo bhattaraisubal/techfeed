@@ -4,7 +4,9 @@ import { useCallback, useMemo, useState } from "react";
 import Card from "./Card.jsx";
 import Feed from "./Feed.jsx";
 import { useDebounced, useStoredState, useUrlState } from "./hooks.js";
+import InstallButton from "./InstallButton.jsx";
 import { groupByDate, isPlainClick, matchesSearch, playerFor } from "./lib.js";
+import logo from "./logo.svg";
 import PlayerModal from "./PlayerModal.jsx";
 import { SECTIONS, findSection } from "./sections.js";
 
@@ -62,11 +64,14 @@ export default function App() {
   return (
     <div className="app">
       <header className="topbar">
-        <a className="brand" href="./" onClick={(event) => goToTab(event, SECTIONS[0].id)}>Tech Feed</a>
+        <a className="brand" href="./" onClick={(event) => goToTab(event, SECTIONS[0].id)}>
+          <img src={logo} alt="" width="32" height="32" />Tech Feed
+        </a>
         <input className="search" type="search" placeholder="Search titles and channels" aria-label="Search loaded items"
                value={searchInput} onChange={(event) => setSearchInput(event.target.value)} />
+        <InstallButton />
         <button type="button" className="saved-toggle" aria-pressed={showSaved} onClick={() => setShowSaved((on) => !on)}>
-          <span aria-hidden="true">★</span> Saved{savedReady && <span className="count">{savedCount}</span>}
+          <span aria-hidden="true">★</span> <span className="saved-label">Saved</span>{savedReady && <span className="count">{savedCount}</span>}
         </button>
       </header>
 
