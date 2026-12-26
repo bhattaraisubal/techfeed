@@ -41,7 +41,7 @@ button, input { font: inherit; color: inherit; }
 .topbar {
   display: flex; align-items: center; gap: 12px; padding: 16px 0 12px;
 }
-.brand { font-size: 1.35rem; font-weight: 800; color: var(--text); text-decoration: none; white-space: nowrap; }
+.brand { display: inline-flex; align-items: center; gap: 9px; font-size: 1.35rem; font-weight: 800; color: var(--text); text-decoration: none; white-space: nowrap; }
 .search {
   flex: 1; min-width: 0; max-width: 480px; margin-left: auto; padding: 9px 14px;
   background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
@@ -59,6 +59,21 @@ button, input { font: inherit; color: inherit; }
   background: var(--surface-raised); color: var(--text);
 }
 .saved-toggle[aria-pressed="true"] .count { background: var(--accent-text); color: var(--accent); }
+
+/* --- install ----------------------------------------------------------------- */
+.install {
+  padding: 8px 14px; white-space: nowrap; cursor: pointer; font-weight: 600;
+  background: var(--accent); color: var(--accent-text); border: 1px solid var(--accent); border-radius: 999px;
+}
+.install-help {
+  width: min(360px, calc(100vw - 32px)); padding: 0; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.install-help::backdrop { background: var(--overlay); }
+.install-help-inner { padding: 22px; }
+.install-help h2 { margin: 0 0 12px; font-size: 1.2rem; }
+.install-help ol { margin: 0 0 14px; padding-left: 1.3em; line-height: 1.8; }
+.install-help p { margin: 0 0 18px; color: var(--text-muted); line-height: 1.5; }
 
 /* --- tabs ------------------------------------------------------------------------ */
 .tabs {
@@ -278,4 +293,17 @@ p.unmute { margin: 0; cursor: default; }
   .topbar { flex-wrap: wrap; }
   .search { order: 3; flex-basis: 100%; max-width: none; margin-left: 0; }
   .saved-toggle { margin-left: auto; }
+  .install { margin-left: auto; }
+  .install + .install-help + .saved-toggle { margin-left: 0; }
+  .wide-only { display: none; }
+}
+/* Narrow phones: with Install in the row, "Saved" shrinks to ★ and its count (still read aloud). */
+@media (max-width: 430px) {
+  .topbar:has(> .install) .saved-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 375px) {
+  .topbar { column-gap: 8px; }
+  .topbar .brand { gap: 7px; font-size: 1.1rem; }
+  .topbar .brand img { width: 26px; height: 26px; }
+  .topbar > .install, .topbar > .saved-toggle { padding-inline: 10px; }
 }
