@@ -54,6 +54,8 @@ export default function InstallButton() {
             <li>Choose <strong>Add to Home Screen</strong>.</li>
             <li>Tap <strong>Add</strong>.</li>
           </ol>
+          {/* iOS adds another icon every time, and a page can't tell that one is already there. */}
+          <p><strong>Already have Tech Feed on your Home Screen?</strong> Use that one: it updates itself. Adding it again makes a second copy.</p>
           <p>Can’t see that option? Open this page in Safari and try again.</p>
           <button type="button" className="install" onClick={() => dialog.current.close()}>Got it</button>
         </div>
